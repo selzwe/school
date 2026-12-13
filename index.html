@@ -10,19 +10,18 @@
 body{background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,sans-serif;line-height:1.6}
 .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
 header{display:flex;justify-content:space-between;align-items:center;padding:24px 0;border-bottom:1px solid var(--brd)}
-.logo{font-weight:800;font-size:15px;letter-spacing:.14em;cursor:pointer;display:flex;align-items:center;gap:10px}
+.logo{font-weight:800;font-size:15px;letter-spacing:.14em;display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none}
 .dot{width:8px;height:8px;background:var(--acc);border-radius:50%;box-shadow:0 0 12px var(--acc)}
-nav button{background:none;border:none;color:var(--sub);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;margin-left:20px}
-nav button:hover,nav button.act{color:#fff}
+nav a{color:var(--sub);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;margin-left:20px;transition:.2s}
+nav a:hover,nav a.act{color:#fff}
 .crumb{margin-top:40px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--sub)}
-.crumb span{cursor:pointer}.crumb span:hover{color:#fff}
 .hero{padding:16px 0 40px;border-bottom:1px solid var(--brd)}
 h1{font-size:clamp(28px,4.5vw,48px);font-weight:800;line-height:1.1;text-transform:uppercase;letter-spacing:-.02em}
 .sub{margin-top:14px;color:var(--sub);font-size:15px;max-width:560px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:22px;padding:40px 0 70px}
-.card{background:var(--card);border:1px solid var(--brd);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:.2s}
+.card{background:var(--card);border:1px solid var(--brd);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:.2s}
 .card:hover{transform:translateY(-4px);border-color:rgba(139,92,246,.5);background:var(--hover)}
-.card.off{opacity:.5;cursor:default}.card.off:hover{transform:none;border-color:var(--brd)}
+.card.off{opacity:.5;pointer-events:none}
 .vis{height:160px;background:radial-gradient(circle at 80% 25%,rgba(139,92,246,.22),transparent 65%),#0b0b0f;border-bottom:1px solid var(--brd);padding:16px;display:flex;flex-direction:column;justify-content:space-between;position:relative}
 .vis::before{content:"";position:absolute;inset:0;background-image:linear-gradient(to right,rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.03) 1px,transparent 1px);background-size:26px 26px}
 .bdg{position:relative;align-self:flex-start;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);padding:4px 10px;border-radius:4px;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
@@ -33,43 +32,35 @@ h1{font-size:clamp(28px,4.5vw,48px);font-weight:800;line-height:1.1;text-transfo
 .cdesc{font-size:13.5px;color:var(--sub);margin-bottom:20px;flex-grow:1}
 .clink{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
 .card:hover .clink{color:#a78bfa}
-.art{padding:40px 0 80px;max-width:780px}
-.back{background:var(--card);border:1px solid var(--brd);color:#fff;padding:10px 16px;border-radius:6px;font-size:12px;font-weight:700;text-transform:uppercase;cursor:pointer;margin-bottom:28px}
-.back:hover{border-color:var(--acc)}
-.art h2{font-size:19px;text-transform:uppercase;margin:28px 0 12px}
-.art p{color:#d0d0dc;font-size:15.5px;margin-bottom:14px}
-.box{background:var(--card);border:1px solid var(--brd);border-left:3px solid var(--acc);border-radius:8px;padding:18px 22px;margin:24px 0}
-.box h3{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:#a78bfa;margin-bottom:10px}
-.box li{list-style:none;font-size:14px;color:#e4e4ee;margin-bottom:6px}
-.hide{display:none}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header>
-  <div class="logo" onclick="go('sub')"><span class="dot"></span>SCHOOL INTEL</div>
-  <nav>
-    <button id="b-sub" class="act" onclick="go('sub')">Предметы</button>
-    <button id="b-his" onclick="go('his')">История 7 класс</button>
-  </nav>
-</header>
+  <header>
+    <a href="#" class="logo"><span class="dot"></span>SCHOOL INTEL</a>
+    <nav>
+      <a href="#" class="act">Предметы</a>
+      <a href="https://gdzbakulin.ru/7-klass/kratkie-soderzhaniya/kratkiy-pereskaz-7-klass-medinskiy-torkunov/" target="_blank">История 7 класс</a>
+    </nav>
+  </header>
 
-<div id="v-sub">
   <div class="crumb">ГЛАВНАЯ • 7 КЛАСС</div>
   <div class="hero">
     <h1>КРАТКИЕ КОНСПЕКТЫ & БАЗА УЧЕБНИКОВ</h1>
     <p class="sub">Сжатые пересказы параграфов, ключевые даты и термины для быстрой подготовки к урокам.</p>
   </div>
+
   <div class="grid">
-    <div class="card" onclick="go('his')">
+    <a href="https://gdzbakulin.ru/7-klass/kratkie-soderzhaniya/kratkiy-pereskaz-7-klass-medinskiy-torkunov/" target="_blank" class="card">
       <div class="vis"><span class="bdg">ДОСТУПНО</span><span class="num">01</span></div>
       <div class="cbody">
         <div class="meta">7 КЛАСС • МЕДИНСКИЙ, ТОРКУНОВ</div>
         <div class="ctitle">ИСТОРИЯ РОССИИ. XVI–XVII ВВ.</div>
         <div class="cdesc">Иван Грозный, опричнина, Смутное время, первые Романовы и бунташный век.</div>
-        <div class="clink">ОТКРЫТЬ УЧЕБНИК →</div>
+        <div class="clink">ПЕРЕЙТИ НА САЙТ →</div>
       </div>
-    </div>
+    </a>
+
     <div class="card off">
       <div class="vis"><span class="bdg">СКОРО</span><span class="num">02</span></div>
       <div class="cbody">
@@ -79,46 +70,17 @@ h1{font-size:clamp(28px,4.5vw,48px);font-weight:800;line-height:1.1;text-transfo
         <div class="clink">СКОРО ПОЯВИТСЯ</div>
       </div>
     </div>
+
+    <div class="card off">
+      <div class="vis"><span class="bdg">СКОРО</span><span class="num">03</span></div>
+      <div class="cbody">
+        <div class="meta">7 КЛАСС • В РАЗРАБОТКЕ</div>
+        <div class="ctitle">ГЕОГРАФИЯ. МАТЕРИКИ И ОКЕАНЫ</div>
+        <div class="cdesc">Климатические пояса, рельеф Земли и природа материков.</div>
+        <div class="clink">СКОРО ПОЯВИТСЯ</div>
+      </div>
+    </div>
   </div>
 </div>
-
-<div id="v-his" class="hide">
-  <div class="crumb"><span onclick="go('sub')">ГЛАВНАЯ</span> • ИСТОРИЯ РОССИИ (7 КЛАСС)</div>
-  <div class="hero">
-    <h1>ИСТОРИЯ РОССИИ: 7 КЛАСС</h1>
-    <p class="sub">Учебник В. Р. Мединского, А. В. Торкунова. Выберите тему для чтения конспекта.</p>
-  </div>
-  <div class="grid" id="p-grid"></div>
-</div>
-
-<div id="v-art" class="hide">
-  <div class="crumb"><span onclick="go('sub')">ГЛАВНАЯ</span> • <span onclick="go('his')">ИСТОРИЯ</span> • КОНСПЕКТ</div>
-  <div class="art">
-    <button class="back" onclick="go('his')">← НАЗАД К ПАРАГРАФАМ</button>
-    <div class="meta" id="a-meta"></div>
-    <h1 id="a-title" style="margin-bottom:24px"></h1>
-    <div id="a-body"></div>
-  </div>
-</div>
-</div>
-
-<script>
-const data = [
-  {id:1,n:"§ 4–5",ch:"ГЛАВА I. РОССИЯ В XVI ВЕКЕ",t:"НАЧАЛО ПРАВЛЕНИЯ ИВАНА IV. РЕФОРМЫ ИЗБРАННОЙ РАДЫ",d:"Венчание на царство в 1547 г., первый Земский собор, Судебник 1550 г. и военная реформа.",
-   s:["После смерти Василия III (1533) началось боярское правление и борьба за власть.","В январе 1547 года 16-летний Иван IV первым венчался на царство в Успенском соборе.","Вокруг царя сложилась Избранная рада (Адашев, Сильвестр, митрополит Макарий, Курбский).","В 1549 г. созван первый Земский собор, а в 1550 г. принят новый Судебник.","Создано стрелецкое войско, отменены кормления и принято Уложение о службе (1556)."],
-   dt:["1547 г. — венчание Ивана IV на царство","1549 г. — созыв первого Земского собора","1550 г. — принятие Судебника","1556 г. — отмена кормлений"],
-   tm:["Избранная рада — круг советников Ивана IV в 1549–1560 гг.","Земский собор — сословно-представительный орган власти."]},
-  {id:2,n:"§ 10–11",ch:"ГЛАВА I. РОССИЯ В XVI ВЕКЕ",t:"ПРИСОЕДИНЕНИЕ ПОВОЛЖЬЯ И ЛИВОНСКАЯ ВОЙНА",d:"Взятие Казани и Астрахани, выход к Каспию и война за выход к Балтийскому морю.",
-   s:["В 1552 г. русская армия после осады взяла Казань, а в 1556 г. без боя присоединила Астрахань.","Россия получила контроль над всем волжским торговым путем и выход к Каспию.","В 1558 г. началась Ливонская война за выход к Балтийскому морю.","Ливонский орден был разгромлен (1561), но против России вступили Польша, Литва и Швеция."],
-   dt:["1552 г. — взятие Казани","1556 г. — присоединение Астрахани","1558–1583 гг. — Ливонская война"],
-   tm:["Засечная черта — оборонительные укрепления на южных границах.","Ясак — натуральный налог пушниной."]},
-  {id:3,n:"§ 12–13",ch:"ГЛАВА I. РОССИЯ В XVI ВЕКЕ",t:"ПАДЕНИЕ ИЗБРАННОЙ РАДЫ И ОПРИЧНИНА",d:"Разделение страны на опричнину и земщину, поход на Новгород и разорение страны.",
-   s:["В 1560 г. Иван IV распустил Избранную раду из-за споров о методах правления.","В 1565 г. царь ввел опричнину — личный удел с войском опричников для борьбы с изменой.","Остальная часть страны (земщина) осталась под управлением Боярской думы.","В 1570 г. опричники разгромили Новгород. В 1572 г. после битвы при Молодях опричнину отменили."],
-   dt:["1565–1572 гг. — опричнина","1570 г. — поход на Новгород","1572 г. — битва при Молодях"],
-   tm:["Опричнина — система террора и конфискации земель Ивана Грозного.","Земщина — основная территория страны, не вошедшая в опричнину."]},
-  {id:4,n:"§ 21–22",ch:"ГЛАВА II. СМУТА В РОССИИ",t:"НАЧАЛО СМУТЫ. БОРИС ГОДУНОВ И ЛЖЕДМИТРИЙ I",d:"Пресечение династии Рюриковичей, великий голод 1601–1603 гг. и первый самозванец.",
-   s:["После смерти Фёдора Ивановича (1598) пресеклась династия Рюриковичей. Царем избрали Бориса Годунова.","Великий голод 1601–1603 гг. вызвал народные восстания и недовольство властью.","Беглый монах Григорий Отрепьев (Лжедмитрий I) с польским отрядом вторгся в Россию (1604).","После смерти Годунова (1605) самозванец занял Москву, но в мае 1606 г. был убит заговорщиками."],
-   dt:["1598–1605 гг. — правление Бориса Годунова","1601–1603 гг. — Великий голод","1605–1606 гг. — правление Лжедмитрия I"],
-   tm:["Смутное время — кризис государственности и интервенция начала XVII века.","Самозванство — незаконное присвоение чужого имени и прав на трон."]},
-  {id:5,n:"§ 25–28",ch:"ГЛАВА II. СМУТА В РОССИИ",t:"МИНИН И ПОЖАРСКИЙ. ЗАВЕРШЕНИЕ СМУТЫ",d:"Семибоярщина, Второе народное ополчение, освобождение Москвы и избрание Романовых.",
-   s:["В 1610 г. правительство «Семибоярщина» впустило польские войска в Москву.","В Нижнем Новгороде Кузьма Минин и князь Дмитрий Пожарский собрали Второе народное ополчение.","В октябре (4 ноября) 1612 г. ополчение освободило Москву от польского гарнизона.","В 1613 г. Земский собор избрал царем 16-летнего Михаила Фёдоровича Романова."],
+</body>
+</html>
